@@ -1,0 +1,27 @@
+* AI Generated RC Transient Response Circuit
+* This file can be run with: ngspice rc_transient_sim.cir
+
+* --- Components ---
+* Voltage Source: V1 between node 'in' and '0' (GND)
+* Produces a 5V step pulse
+V1 in 0 PULSE(0 5 1m 1u 1u 10m 20m)
+
+* Resistor: R1 between 'in' and 'out' nodes
+R1 in out 1k
+
+* Capacitor: C1 between 'out' and '0' (GND)
+C1 out 0 1u
+
+* --- Simulation Commands ---
+* Transient analysis: step size 0.1ms, stop time 30ms
+.tran 0.1m 30m
+
+* --- Control Block for ngspice (optional, for plotting in CLI) ---
+.control
+run
+* setcolor 0 white
+* setcolor 1 black
+plot v(in) v(out)
+.endc
+
+.end
